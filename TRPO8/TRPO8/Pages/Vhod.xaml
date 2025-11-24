@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TRPO8.Pages"
+      xmlns:validators="clr-namespace:TRPO8.ValidationRules"
       mc:Ignorable="d" 
       d:DesignHeight="200" d:DesignWidth="400"
       Title="Vhod" Background="{DynamicResource WindowBackground}">
@@ -23,8 +24,38 @@
             <Button Click="RegistrButton_Click" Content="Зарегистрироваться" Style="{StaticResource StandardButton}"/>
         </StackPanel>
         <StackPanel Grid.Column="1">
-            <TextBox Text="{Binding LoginDoctor.ID}" Style="{StaticResource TextBoxWithMargin}" Width="200px"/>
-            <TextBox Text="{Binding LoginDoctor.Password}" Style="{StaticResource TextBoxWithMargin}" Width="200px"/>
+            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="200px" x:Name="Login">
+                <TextBox.Text>
+                    <Binding Path="LoginDoctor.ID" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredField/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=Login, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="200px" x:Name="Password">
+                <TextBox.Text>
+                    <Binding Path="LoginDoctor.Password" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredField/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=Password, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </Grid>
 </Page>

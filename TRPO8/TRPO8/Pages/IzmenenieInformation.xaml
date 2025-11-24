@@ -22,21 +22,65 @@
                 <Button Click="BackButton_Click" Content="Назад" Style="{StaticResource StandardButton}"/>
             </StackPanel>
             <StackPanel>
-                <TextBox Text="{Binding IzmeneniePacient.LastName}" Style="{StaticResource TextBoxWithMargin}" Width="150px"/>
-                <TextBox Text="{Binding IzmeneniePacient.Name}" Style="{StaticResource TextBoxWithMargin}" Width="150px"/>
-                <TextBox Text="{Binding IzmeneniePacient.MiddleName}" Style="{StaticResource TextBoxWithMargin}" Width="150px"/>
+                <TextBox Style="{StaticResource TextBoxWithMargin}" Width="150px" x:Name="LastName">
+                    <TextBox.Text>
+                        <Binding Path="IzmeneniePacient.LastName" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:RequiredField/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=LastName, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBox Style="{StaticResource TextBoxWithMargin}" Width="150px" x:Name="Name">
+                    <TextBox.Text>
+                        <Binding Path="IzmeneniePacient.Name" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:RequiredField/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=Name, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBox Style="{StaticResource TextBoxWithMargin}" Width="150px" x:Name="MiddleName">
+                    <TextBox.Text>
+                        <Binding Path="IzmeneniePacient.MiddleName" UpdateSourceTrigger="PropertyChanged">
+                            <Binding.ValidationRules>
+                                <validators:RequiredField/>
+                            </Binding.ValidationRules>
+                        </Binding>
+                    </TextBox.Text>
+                </TextBox>
+                <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=MiddleName, Path=(Validation.Errors)}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
                 <DatePicker SelectedDate="{Binding IzmeneniePacient.Birthday}" Style="{StaticResource DatePickerWithMargin}" Width="150"/>
                 <TextBox x:Name="phoneTextBox" Width="150" Style="{StaticResource TextBoxWithMargin}">
                     <TextBox.Text>
                         <Binding Path="IzmeneniePacient.PhoneNumber" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
-                                <validators:NumberValidation />
+                                <validators:NumberValidation/>
                             </Binding.ValidationRules>
                         </Binding>
                     </TextBox.Text>
                 </TextBox>
-                <ItemsControl Style="{StaticResource IemControlText}" 
-              ItemsSource="{Binding ElementName=phoneTextBox, Path=(Validation.Errors)}">
+                <ItemsControl Style="{StaticResource ItemControlText}" ItemsSource="{Binding ElementName=phoneTextBox, Path=(Validation.Errors)}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>

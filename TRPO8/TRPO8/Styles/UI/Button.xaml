@@ -136,7 +136,7 @@
         <Setter Property="Foreground" Value="{StaticResource Black}"/>
     </Style>
 
-    <Style x:Key="IemControlText" TargetType="ItemsControl">
+    <Style x:Key="ItemControlText" TargetType="ItemsControl">
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
         <Setter Property="FontSize" Value="12"/>
     </Style>

@@ -101,6 +101,20 @@ namespace TRPO8
         }
         public string Adult => Age >= 18 ? "Совершеннолетний" : "Несовершеннолетний";
 
+        public string DaysTheLastVisit
+        {
+            get
+            {
+                if(Appointments == null || Appointments.Count == 0)
+                {
+                    return "Первый прием в клинике";
+                }
+                var lastvist = Appointments.Max(a => a.Appointment);
+                var days = (DateTime.Now - lastvist.Date).Days;
+                return $"{days} д.";
+            }
+        }
+
         public string PhoneNumber
         {
             get => _phoneNumber;
@@ -123,6 +137,7 @@ namespace TRPO8
                 {
                     _appointments = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(DaysTheLastVisit));
                 }
             }
         }

@@ -85,6 +85,7 @@ namespace TRPO8.Pages
             File.WriteAllText($"P_{AddPacient.ID}.txt", jsonString);
             _pacientList.Add(AddPacient);
             MessageBox.Show($"Добавление успешно завершено!\nID пациента: {AddPacient.ID}");
+            
         }
         private int GenerateUniquePacientId()
         {
