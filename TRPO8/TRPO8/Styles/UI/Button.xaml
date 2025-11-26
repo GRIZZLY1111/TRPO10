@@ -107,6 +107,7 @@
 
     <Style x:Key="TextBoxWithMargin" TargetType="TextBox">
         <Setter Property="Margin" Value="4"/>
+        <Setter Property="Width" Value="150"/>
     </Style>
 
     <Style x:Key="DatePickerWithMargin" TargetType="DatePicker">
@@ -139,5 +140,13 @@
     <Style x:Key="ItemControlText" TargetType="ItemsControl">
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
         <Setter Property="FontSize" Value="12"/>
+    </Style>
+    
+    <Style x:Key="StackPanelOrientation" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Vertical"/>
+    </Style>
+
+    <Style x:Key="StackPanelOrientationH" TargetType="StackPanel">
+        <Setter Property="Orientation" Value="Horizontal"/>
     </Style>
 </ResourceDictionary>

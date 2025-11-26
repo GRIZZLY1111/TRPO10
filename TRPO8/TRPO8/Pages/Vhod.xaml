@@ -12,19 +12,19 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="150"/>
-            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="160"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
-        <StackPanel>
+        <StackPanel Grid.Row="0">
             <Label Content="Введите свой ID:" Style="{DynamicResource LabelWithMargin}"/>
-            <Label Content="Введите пароль:" Style="{DynamicResource LabelWithMargin}"/>
-            <Button Click="LoginButton_Click" Content="Войти" Style="{StaticResource StandardButton}"/>
-            <Button Click="RegistrButton_Click" Content="Зарегистрироваться" Style="{StaticResource StandardButton}"/>
         </StackPanel>
-        <StackPanel Grid.Column="1">
-            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="200px" x:Name="Login">
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="150px" x:Name="Login">
                 <TextBox.Text>
                     <Binding Path="LoginDoctor.ID" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
@@ -40,7 +40,12 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="200px" x:Name="Password">
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+            <Label Content="Введите пароль:" Style="{DynamicResource LabelWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="1">
+            <TextBox Style="{StaticResource TextBoxWithMargin}" Width="150px" x:Name="Password">
                 <TextBox.Text>
                     <Binding Path="LoginDoctor.Password" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
@@ -56,6 +61,10 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+        </StackPanel>
+        <StackPanel Grid.Row="2">
+            <Button Click="LoginButton_Click" Content="Войти" Style="{StaticResource StandardButton}"/>
+            <Button Click="RegistrButton_Click" Content="Зарегистрироваться" Style="{StaticResource StandardButton}"/>
         </StackPanel>
     </Grid>
 </Page>

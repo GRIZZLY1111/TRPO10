@@ -10,18 +10,24 @@
       Title="CreatePacient">
 
     <Grid>
-        <StackPanel Orientation="Horizontal">
-            <StackPanel>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="160"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
                 <Label Content="Фамилия пациента" Style="{DynamicResource LabelWithMargin}"/>
-                <Label Content="Имя пациента:" Style="{DynamicResource LabelWithMargin}"/>
-                <Label Content="Отчество пациента:" Style="{DynamicResource LabelWithMargin}"/>
-                <Label Content="Дата рождения:" Style="{DynamicResource LabelWithMargin}"/>
-                <Label Content="Номер телефона:" Style="{DynamicResource LabelWithMargin}"/>
-                <Button Click="AddPacientButton_Click" Content="Добавить" Style="{StaticResource AddButton}"/>
-                <Button Click="BackButton_Click" Content="Назад" Style="{StaticResource StandardButton}"/>
-            </StackPanel>
-            <StackPanel>
-                <TextBox Width="150" Style="{StaticResource TextBoxWithMargin}" x:Name="LastName">
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="0">
+            <TextBox Width="150" Style="{StaticResource TextBoxWithMargin}" x:Name="LastName">
                     <TextBox.Text>
                         <Binding Path="AddPacient.LastName" UpdateSourceTrigger="PropertyChanged">
                             <Binding.ValidationRules>
@@ -37,6 +43,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+        </StackPanel>
+        <StackPanel Grid.Row="1">
+                <Label Content="Имя пациента:" Style="{DynamicResource LabelWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="1">
                 <TextBox Width="150" Style="{StaticResource TextBoxWithMargin}" x:Name="Name">
                     <TextBox.Text>
                         <Binding Path="AddPacient.Name" UpdateSourceTrigger="PropertyChanged">
@@ -53,6 +64,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+        </StackPanel>
+        <StackPanel Grid.Row="2">
+                <Label Content="Отчество пациента:" Style="{DynamicResource LabelWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="2">
                 <TextBox Width="150" Style="{StaticResource TextBoxWithMargin}" x:Name="MiddleName">
                     <TextBox.Text>
                         <Binding Path="AddPacient.MiddleName" UpdateSourceTrigger="PropertyChanged">
@@ -69,7 +85,17 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+        </StackPanel>
+        <StackPanel Grid.Row="3">
+                <Label Content="Дата рождения:" Style="{DynamicResource LabelWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="3">
                 <DatePicker SelectedDate="{Binding AddPacient.Birthday}" Width="150" Style="{StaticResource DatePickerWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4">
+                <Label Content="Номер телефона:" Style="{DynamicResource LabelWithMargin}"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="4">
                 <TextBox x:Name="phoneTextBox" Width="150" Style="{StaticResource TextBoxWithMargin}">
                     <TextBox.Text>
                         <Binding Path="AddPacient.PhoneNumber" UpdateSourceTrigger="PropertyChanged">
@@ -87,7 +113,10 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Row="5">
+            <Button Click="AddPacientButton_Click" Content="Добавить" Style="{StaticResource AddButton}"/>
+            <Button Click="BackButton_Click" Content="Назад" Style="{StaticResource StandardButton}"/>
         </StackPanel>
     </Grid>
 </Page>

@@ -5,9 +5,11 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:TRPO8.Pages"
       xmlns:validators="clr-namespace:TRPO8.ValidationRules"
+      xmlns:converters="clr-namespace:TRPO8.Converter"
       mc:Ignorable="d" 
-      d:DesignHeight="580" d:DesignWidth="800"
+      d:DesignHeight="640" d:DesignWidth="800"
       Title="Priem" Background="{DynamicResource WindowBackground}">
+
 
     <Page.Resources>
         <Style TargetType="Label">
@@ -17,6 +19,7 @@
         <Style TargetType="DatePicker">
             <Setter Property="Margin" Value="4"/>
         </Style>
+        <converters:PhoneConverter x:Key="PhoneConverter"/>
     </Page.Resources>
 
     <Grid>
@@ -25,11 +28,16 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="470"/>
+            <RowDefinition Height="285"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="90"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Border Grid.Column="0" Grid.Row="0" Width="360" Style="{StaticResource BorderWithMargin}">
-            <StackPanel Orientation="Horizontal">
+        <Border Grid.Column="0" Grid.Row="0" Grid.RowSpan="5" Width="360" Style="{StaticResource BorderWithMargin}">
+            <WrapPanel>
+            <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0">
                 <StackPanel>
                     <Label Content="Идентификатор:"/>
                     <Label Content="Фамилия:"/>
@@ -41,12 +49,6 @@
                     <Label Content="Номер телефона:"/>
                     <Label Content="Посещение: "/>
                     <Label Content="Индентификатор доктора: "/>
-                    <Label Content="Диагноз: "/>
-                    <Label Content="Рекомендации: "/>
-                    <Label Content="Прошло с последнего посещения: "/>
-                    <Button Click="ZapisPacientButton_Click" Content="Записать прием" Style="{StaticResource StandardButton}"/>
-                    <Button Click="IzmeneniePacientButton_Click" Content="Изменить информацию" Style="{StaticResource StandardButton}"/>
-                    <Button Click="BackButton_Click" Content="Назад" Style="{StaticResource StandardButton}"/>
                 </StackPanel>
                 <StackPanel>
                     <TextBox Text="{Binding ZapisPacient.ID}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
@@ -56,50 +58,69 @@
                     <DatePicker SelectedDate="{Binding ZapisPacient.Birthday}" IsEnabled="False"/>
                     <TextBox Text="{Binding ZapisPacient.Age, Mode=OneWay}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
                     <TextBox Text="{Binding ZapisPacient.Adult, Mode=OneWay}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
-                    <TextBox Text="{Binding ZapisPacient.PhoneNumber}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
+                    <TextBox Text="{Binding ZapisPacient.PhoneNumber,  Converter={StaticResource PhoneConverter}}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
                     <DatePicker SelectedDate="{Binding Appointment}"/>
                     <TextBox Text="{Binding CurrentDoctor.ID}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
-                    <TextBox Style="{StaticResource TextBoxWithMargin}" x:Name="diagnosis">
-                        <TextBox.Text>
-                            <Binding Path="Diagnosis" UpdateSourceTrigger="PropertyChanged">
-                                <Binding.ValidationRules>
-                                    <validators:RequiredField/>
-                                </Binding.ValidationRules>
-                            </Binding>
-                        </TextBox.Text>
-                    </TextBox>
-                    <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=diagnosis, Path=(Validation.Errors)}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBox Style="{StaticResource TextBoxWithMargin}" x:Name="recomendations">
-                        <TextBox.Text>
-                            <Binding Path="Recomendations" UpdateSourceTrigger="PropertyChanged">
-                                <Binding.ValidationRules>
-                                    <validators:RequiredField/>
-                                </Binding.ValidationRules>
-                            </Binding>
-                        </TextBox.Text>
-                    </TextBox>
-                    <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=recomendations, Path=(Validation.Errors)}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBox Text="{Binding ZapisPacient.DaysTheLastVisit, Mode=OneWay}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False"/>
+
                 </StackPanel>
             </StackPanel>
+        <StackPanel Grid.Row="1" Style="{StaticResource StackPanelOrientationH}">
+                    <Label Content="Диагноз: "/>
+                    <StackPanel Style="{StaticResource StackPanelOrientation}">
+                    <TextBox Style="{StaticResource TextBoxWithMargin}" x:Name="diagnosis">
+                <TextBox.Text>
+                    <Binding Path="Diagnosis" UpdateSourceTrigger="PropertyChanged">
+                        <Binding.ValidationRules>
+                            <validators:RequiredField/>
+                        </Binding.ValidationRules>
+                    </Binding>
+                </TextBox.Text>
+            </TextBox>
+            <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=diagnosis, Path=(Validation.Errors)}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+                    </StackPanel>
+        </StackPanel>
+                <StackPanel Grid.Row="2"  Style="{StaticResource StackPanelOrientationH}">
+                    <Label Content="Рекомендации: "/>
+                    <StackPanel Style="{StaticResource StackPanelOrientation}">
+                        <TextBox Style="{StaticResource TextBoxWithMargin}" x:Name="recomendations">
+                            <TextBox.Text>
+                                <Binding Path="Recomendations" UpdateSourceTrigger="PropertyChanged">
+                                    <Binding.ValidationRules>
+                                        <validators:RequiredField/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </TextBox.Text>
+                        </TextBox>
+                        <ItemsControl Style="{DynamicResource ItemControlText}" ItemsSource="{Binding ElementName=recomendations, Path=(Validation.Errors)}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="3"  Style="{StaticResource StackPanelOrientationH}">
+                    <Label Content="Прошло с последнего посещения: "/>
+                    <TextBox Text="{Binding ZapisPacient.DaysTheLastVisit, Mode=OneWay}" Style="{StaticResource TextBoxWithMargin}" IsEnabled="False" HorizontalAlignment="Right"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4">
+            <Button Click="ZapisPacientButton_Click" Content="Записать прием" Style="{StaticResource StandardButton}"/>
+            <Button Click="IzmeneniePacientButton_Click" Content="Изменить информацию" Style="{StaticResource StandardButton}"/>
+            <Button Click="BackButton_Click" Content="Назад" Style="{StaticResource StandardButton}"/>
+        </StackPanel></WrapPanel>
         </Border>
-        <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource BorderWithMargin}">
-            <ListView ItemsSource="{Binding Posechenia}" SelectedItem="{Binding SelectedPacient}" Style="{DynamicResource ListViewBackground}">
+        <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="5" Style="{StaticResource BorderWithMargin}">
+            <ListView ItemsSource="{Binding Posechenia}" Style="{DynamicResource ListViewBackground}">
                 <ListView.ItemTemplate>
                     <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
+                        <StackPanel Style="{StaticResource StackPanelOrientationH}">
                             <StackPanel>
                                 <TextBlock Text="Посещение: " Style="{StaticResource TextBlockWithMargin}"/>
                                 <TextBlock Text="Индентификатор доктора: " Style="{StaticResource TextBlockWithMargin}"/>
@@ -117,7 +138,7 @@
                 </ListView.ItemTemplate>
             </ListView>
         </Border>
-        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.ColumnSpan="2" Style="{DynamicResource StackPanelBackground}">
+        <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.ColumnSpan="2" Style="{DynamicResource StackPanelBackground}">
             <Label Content="Посещений:"/>
             <Label Content="{Binding Posechenia.Count}"/>
         </StackPanel>
